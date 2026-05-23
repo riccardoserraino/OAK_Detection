@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>yolo_ros_package</name>
+  <version>0.0.1</version>
+  <description>YOLO detection with DepthAI OAK-D Pro</description>
+  <maintainer email="ricc.serraino@gmail.com">ros</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>vision_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>depthai_bridge</depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

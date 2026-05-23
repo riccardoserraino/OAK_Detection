@@ -1,0 +1,53 @@
+name: yolo-detection-project
+
+services:
+  cameras:
+    image: oak-ros2-camera:latest
+    container_name: oak_cameras
+    
+    build:
+      context: .
+      dockerfile: DockerFile
+      args:
+        USER_UID: ${UID:-1000}
+        USER_GID: ${GID:-1000}
+        
+    working_dir: /oak_ws
+    network_mode: host
+    ipc: host
+    privileged: true
+
+    devices:
+      - /dev/bus/usb:/dev/bus/usb:rw
+
+    env_file:
+      - .env
+
+    environment:
+      # Hardware OAK Configurations
+      - OAK_MXID=${OAK_MXID:-}
+      - OAK_USB_SPEED=${OAK_USB_SPEED:-HIGH}
+      # ROS 2 Ecosystem Configuration Settings
+      - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-3}
+      - RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}
+      - ROS_HOSTNAME=${ROS_HOSTNAME:-ros2-oak}
+      # X11 GUI Rendering pipeline parameters
+      - DISPLAY=${DISPLAY:-:0}
+      - XAUTHORITY=/tmp/.Xauthority
+      - QT_X11_NO_MITSHM=1
+      - PYTHONUNBUFFERED=1
+
+    volumes:
+      - /dev:/dev
+      - /dev/shm:/dev/shm
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp:/tmp:rw
+      - ${HOME}/.Xauthority:/tmp/.Xauthority:ro
+      - ./oak_ws:/oak_ws:rw
+
+    init: true
+    stop_signal: SIGINT
+    stop_grace_period: 10s
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
