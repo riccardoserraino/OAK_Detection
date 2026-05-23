@@ -1,16 +1,11 @@
 # Insect Detection ROS 2 Workspace
 
-Dockerized ROS 2 Humble environment for OAK-D camera development with:
 
-- ROS 2 Humble Desktop Full
-- Luxonis DepthAI SDK
-- USB pass-through
-- X11 GUI forwarding (rviz2 / rqt)
-- Colcon workspace support
+**Authors**: Riccardo Serraino, Giuliano Livi
 
 ---
 
-# Project Structure
+## Project Structure
 
 ```text
 OAKD_INSECT_DETECTION/
@@ -20,21 +15,23 @@ OAKD_INSECT_DETECTION/
 ├── stop.sh
 ├── Dockerfile
 ├── docker-compose.yaml
+├── .env
 └── oak_ws/
     ├── entrypoint.sh
     └── src/
         └── oak_pkg/
+            ├── src
+            ├── srv
+            ├── config
+            ├── models
+            ├── launch
             ├── CMakeLists.txt
             └── package.xml
 ```
 
 ---
 
-# Requirements
-
-- Ubuntu 22.04+
-- Docker Engine
-- Docker Compose V2
+## Usage
 
 Add your user to the docker group:
 
@@ -48,9 +45,8 @@ Make scripts executable:
 chmod +x build.sh start.sh attach.sh stop.sh oak_ws/entrypoint.sh
 ```
 
----
 
-# 1. Build Environment
+### 1. Build Environment
 
 Build the Docker image and compile DepthAI dependencies:
 
@@ -58,9 +54,7 @@ Build the Docker image and compile DepthAI dependencies:
 ./build.sh
 ```
 
----
-
-# 2. Start Container
+### 2. Start Container
 
 Start ROS 2 container with GUI support:
 
@@ -68,9 +62,7 @@ Start ROS 2 container with GUI support:
 ./start.sh
 ```
 
----
-
-# 3. Attach to Container
+### 3. Attach to Container
 
 Open a shell inside the container:
 
@@ -78,9 +70,7 @@ Open a shell inside the container:
 ./attach.sh
 ```
 
----
-
-# 4. Build ROS 2 Workspace
+### 4. Build ROS 2 Workspace
 
 Run inside the container:
 
@@ -96,9 +86,7 @@ colcon build
 source install/setup.bash
 ```
 
----
-
-# 5. Run ROS 2 Nodes
+### 5. Run ROS 2 Nodes
 
 Example:
 
@@ -112,9 +100,7 @@ Open additional terminals with:
 ./attach.sh
 ```
 
----
-
-# 6. Stop Environment
+### 6. Stop Environment
 
 Exit container:
 
