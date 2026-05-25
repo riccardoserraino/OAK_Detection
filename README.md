@@ -1,4 +1,4 @@
-# Insect Detection ROS 2 Workspace
+# Insect Detection ROS 2 Workspace - Luxonis OAK-D PRO
 
 
 **Authors**: Riccardo Serraino, Giuliano Livi
@@ -70,19 +70,18 @@ Open a shell inside the container:
 ./attach.sh
 ```
 
+Then remove old build, install, log: 
+
+```bash
+rm -rf build install log
+```
+
 ### 4. Build ROS 2 Workspace
 
-Run inside the container:
+Run inside the container workspace:
 
 ```bash
 colcon build --symlink-install
-source install/setup.bash
-```
-
-After the first --symlink-install build is done, the next builds can be done simply with:
-
-```bash
-colcon build
 source install/setup.bash
 ```
 

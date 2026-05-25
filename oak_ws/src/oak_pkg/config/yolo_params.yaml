@@ -1,18 +1,7 @@
-yolo_detector:
+/yolo_detector:
   ros__parameters:
-    # Camera
-    camera_frame: "camera_frame"
-    camera_socket: "CAM_A"          # CAM_A | CAM_B | CAM_C
-
-    # Model
     model_path: "/oak_ws/src/oak_pkg/models/best_n11_640x640.tar.xz"
-    network_width: 640
-    network_height: 640
-
-    # Publishing
+    camera_frame: "camera_frame"
     image_topic: "/yolo/image"
     detections_topic: "/yolo/detections"
-    queue_size: 10
-
-    # Timer
-    loop_rate_ms: 33
+    timer_period_ms: 33

@@ -8,35 +8,52 @@
 #include <csignal>
 #include <string>
 
-// for model conversion from pt look at the link: https://hub.luxonis.com/ai/tools?view=page
+// Note that: for model conversion from pt look at the link: https://hub.luxonis.com/ai/tools?view=page
 
 class YoloRosNode : public rclcpp::Node {
+
 public:
     YoloRosNode() : Node("yolo_detector"),
         img_converter_("camera_frame", true),
         det_converter_("camera_frame", true)
     {
-        pub_image_ = create_publisher<sensor_msgs::msg::Image>("/yolo/image", 10);
-        pub_det_   = create_publisher<vision_msgs::msg::Detection2DArray>("/yolo/detections", 10);
-        setupPipeline();
+        // Declare and get parameters
+        this->declare_parameter<std::string>("model_path", "/oak_ws/src/oak_pkg/models/best_n11_640x640.tar.xz");
+        this->declare_parameter<std::string>("camera_frame", "camera_frame");
+        this->declare_parameter<std::string>("image_topic", "/yolo/image");
+        this->declare_parameter<std::string>("detections_topic", "/yolo/detections");
+        this->declare_parameter<int>("timer_period_ms", 33);
+
+        std::string model_path = this->get_parameter("model_path").as_string();        std::string image_topic = this->get_parameter("image_topic").as_string();
+        std::string detections_topic = this->get_parameter("detections_topic").as_string();
+        int timer_period_ms = this->get_parameter("timer_period_ms").as_int();
+
+        // Setup Publishers
+        pub_image_ = this->create_publisher<sensor_msgs::msg::Image>(image_topic, 10);
+        pub_det_   = this->create_publisher<vision_msgs::msg::Detection2DArray>(detections_topic, 10);
+
+        // Initialize DepthAI
+        setupPipeline(model_path);
         connectCamera();
-        timer_ = create_wall_timer(
-            std::chrono::milliseconds(33),
+
+        // Create main processing loop timer
+        timer_ = this->create_wall_timer(
+            std::chrono::milliseconds(timer_period_ms),
             std::bind(&YoloRosNode::loop, this)
         );
     }
 
-
 private:
-    void setupPipeline() {
+    void setupPipeline(const std::string& model_path) {
         device_ = std::make_shared<dai::Device>();
         pipeline_ = std::make_shared<dai::Pipeline>(device_);
 
+        // CAM_A is the central camera of OAK D Pro
         auto cam = pipeline_->create<dai::node::Camera>();
         cam->build(dai::CameraBoardSocket::CAM_A);
 
-        // NNArchive carica il .tar.xz locale con blob + config.json
-        dai::NNArchive nnArchive("/oak_ws/src/oak_pkg/models/best_n11_640x640.tar.xz");
+        // NNArchive loads the .tar.xz file locally with the blob + config.json
+        dai::NNArchive nnArchive(model_path);
 
         auto detectionNetwork = pipeline_->create<dai::node::DetectionNetwork>();
         detectionNetwork->build(cam, nnArchive);
@@ -95,8 +112,10 @@ private:
     std::shared_ptr<dai::Device>       device_;
     std::shared_ptr<dai::MessageQueue> qRgb_;
     std::shared_ptr<dai::MessageQueue> qDet_;
+    
     depthai_bridge::ImageConverter        img_converter_;
     depthai_bridge::ImgDetectionConverter det_converter_;
+    
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr            pub_image_;
     rclcpp::Publisher<vision_msgs::msg::Detection2DArray>::SharedPtr pub_det_;
     rclcpp::TimerBase::SharedPtr timer_;

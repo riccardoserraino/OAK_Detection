@@ -4,21 +4,25 @@ from launch import LaunchDescription
 from launch_ros.actions import Node
 
 def generate_launch_description():
-    # 1. Get the package execution directory path
+    # Get the package execution directory path
     pkg_dir = get_package_share_directory('yolo_ros_package')
     
-    # 2. Specify the path to your saved RViz configuration file
+    # Specify the path to your saved RViz configuration file
     rviz_config_path = os.path.join(pkg_dir, 'config', 'yolo_view.rviz')
 
-    # 3. Define the YOLO Detector Node execution
+    # Locate the config file from the installed share directory
+    config_params = os.path.join(pkg_dir, 'config', 'yolo_params.yaml')
+
+    # Define the YOLO Detector Node execution
     yolo_node = Node(
         package='yolo_ros_package',
         executable='yolo_detector',
         name='yolo_detector',
+        parameters=[config_params],
         output='screen'
     )
 
-    # 4. Define the RViz2 Node execution with the config argument (-d)
+    # Define the RViz2 Node execution with the config argument (-d)
     rviz_node = Node(
         package='rviz2',
         executable='rviz2',
