@@ -15,7 +15,6 @@ OAKD_INSECT_DETECTION/
 ├── stop.sh                          # docker compose down
 ├── Dockerfile                       # container definition
 ├── docker-compose.yaml              # service/volume/network config
-├── .env                             # environment variables (device paths, ports)
 └── oak_ws/                          # ROS2 workspace root
     ├── entrypoint.sh                # sourcing + startup script run inside container
     └── src/
