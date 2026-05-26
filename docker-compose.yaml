@@ -1,4 +1,4 @@
-name: yolo-detection-project
+name: detection-project
 
 services:
   cameras:
@@ -19,9 +19,6 @@ services:
 
     devices:
       - /dev/bus/usb:/dev/bus/usb:rw
-
-    env_file:
-      - .env
 
     environment:
       # Hardware OAK Configurations

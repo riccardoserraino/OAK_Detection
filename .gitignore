@@ -40,7 +40,7 @@ bags/*
 *.venv/
 
 # var
-*.env/
+.env/
 
 # Models
 *models/
