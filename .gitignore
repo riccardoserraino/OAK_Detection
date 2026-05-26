@@ -38,6 +38,8 @@ bags/*
 
 # venv
 *.venv/
+
+# var
 *.env/
 
 # Models

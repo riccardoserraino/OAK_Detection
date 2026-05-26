@@ -1,0 +1,6 @@
+# REQUEST
+sensor_msgs/Image image_crop   # The cropped bounding box image
+---
+# RESPONSE
+string raw_text                # What EasyOCR actually read
+string insect_class            # "bee", "butterfly", "ladybug", "unknown"
