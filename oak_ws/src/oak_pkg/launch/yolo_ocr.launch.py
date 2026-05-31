@@ -9,28 +9,26 @@ def generate_launch_description():
 
     pkg_dir = get_package_share_directory('oak_pkg')
 
-    # Paths for RViz config and ROS parameters
+    # Shared RViz config and node parameters.
     rviz_config_path = os.path.join(pkg_dir, 'config', 'oak_view.rviz')
     config_params    = os.path.join(pkg_dir, 'config', 'oak_params.yaml')
 
-    # OCR service (Python)
-    # Started first so it is ready before OCR requests arrive
     ocr_node = Node(
         package='oak_pkg',
         executable='ocr_service_node.py',
         name='ocr_service_node',
+        parameters=[config_params],
         output='screen',
     )
 
-    # YOLO + OCR client (C++)
-    # Delayed startup to allow EasyOCR model initialization
-    yolo_node = TimerAction(
+    # Launch label may show "-3"; that is only the process index, not the node name.
+    text_reader_node = TimerAction(
         period=5.0,
         actions=[
             Node(
                 package='oak_pkg',
-                executable='yolo_detector',
-                name='yolo_detector',
+                executable='yolo_text_reader',
+                name='yolo_text_reader',
                 parameters=[config_params],
                 output='screen',
             )
@@ -48,6 +46,6 @@ def generate_launch_description():
 
     return LaunchDescription([
         ocr_node,
-        yolo_node,
+        text_reader_node,
         rviz_node,
     ])

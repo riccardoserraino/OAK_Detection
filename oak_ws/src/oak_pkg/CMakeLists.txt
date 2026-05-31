@@ -27,14 +27,25 @@ find_package(OpenCV REQUIRED)
 # Custom ROS interfaces (msg + srv generation)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/OcrReadService.srv"
-  "msg/InsectClassification.msg"
   DEPENDENCIES sensor_msgs std_msgs
 )
 
 # ---------------- C++ node ----------------
 add_executable(yolo_detector src/yolo_detector.cpp)
+add_executable(yolo_text_reader src/yolo_text_reader.cpp)
 
 ament_target_dependencies(yolo_detector
+  rclcpp
+  sensor_msgs
+  std_msgs
+  vision_msgs
+  cv_bridge
+  depthai_bridge_v3
+  depthai_v3
+  OpenCV
+)
+
+ament_target_dependencies(yolo_text_reader
   rclcpp
   sensor_msgs
   std_msgs
@@ -50,8 +61,10 @@ rosidl_get_typesupport_target(cpp_typesupport_target
   ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
 target_link_libraries(yolo_detector "${cpp_typesupport_target}")
+target_link_libraries(yolo_text_reader "${cpp_typesupport_target}")
 
-install(TARGETS yolo_detector
+
+install(TARGETS yolo_detector yolo_text_reader
   DESTINATION lib/${PROJECT_NAME}
 )
 

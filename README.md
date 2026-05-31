@@ -9,6 +9,7 @@
 
 ```text
 OAKD_INSECT_DETECTION/
+├── .gitignore                       
 ├── build.sh                         # builds the Docker image
 ├── start.sh                         # docker compose up (starts container)
 ├── attach.sh                        # exec into running container
@@ -16,28 +17,25 @@ OAKD_INSECT_DETECTION/
 ├── Dockerfile                       # container definition
 ├── docker-compose.yaml              # service/volume/network config
 └── oak_ws/                          # ROS2 workspace root
-    ├── entrypoint.sh                # sourcing + startup script run inside container
     └── src/
         └── oak_pkg/                 # single ROS2 package (C++ & Python)
             ├── config/
-            │   ├── oak_params.yaml  # ROS2 node parameters (model path, topics, timer)
+            │   ├── oak_params.yaml  # ROS2 node parameters 
             │   └── oak_view.rviz    # RViz2 layout for visualising detections
             ├── launch/
-            │   └── classification.launch.py  # launches yolo_detector + ocr_service_node + rviz2
+            │   ├── yolo_ocr.launch.py  # launches yolo_detector + ocr_service_node + rviz2
+            │   └── yolo.launch.py  # launches yolo_detector + rviz2
             ├── models/
-            ├── msg/
-            │   └── InsectClassification.msg  # custom msg: bbox, confidence, raw_text, insect_class
             ├── srv/
             │   └── OcrReadService.srv        # custom srv: Image crop -> raw_text + insect_class
-            ├── oak_pkg/                      # Python sub-package (importable as "import oak_pkg")
+            ├── oak_pkg/                      # Python sub-package
             │   ├── __init__.py               # marks directory as Python module
             │   └── ocr_service_node.py       # Python ROS2 service: EasyOCR + text classification
             ├── src/
-            │   └── yolo_detector.cpp         # C++ ROS2 node: DepthAI pipeline + OCR client
-            ├── CMakeLists.txt                # build rules: C++ exe, Python install, rosidl generation
-            ├── package.xml                   # ROS2 package manifest and dependencies
-            ├── setup.py                      # Python packaging entry point
-            └── setup.cfg                     # Python install paths config
+            │   ├── yolo_detector.cpp         # C++ ROS2 node: DepthAI pipeline + YOLO classification
+            │   └── yolo_detector.cpp         # C++ ROS2 node: DepthAI pipeline + YOLO classification + OCR client
+            ├── CMakeLists.txt                
+            └── package.xml                   
 ```
 
 ---
@@ -54,9 +52,13 @@ Make scripts executable:
 
 ```bash
 chmod +x build.sh start.sh attach.sh stop.sh oak_ws/entrypoint.sh
-chmod +x /oak_ws/src/oak_pkg/oak_pkg/ocr_service_node.py # Python service 
 ```
 
+Then inside the container: 
+
+```bash
+chmod +x /oak_ws/src/oak_pkg/oak_pkg/ocr_service_node.py
+```
 
 ### 1. Build Environment
 
@@ -99,10 +101,16 @@ source install/setup.bash
 
 ### 5. Run ROS 2 Nodes
 
-Example:
+Run classification with YOLO11 only:
 
 ```bash
-ros2 launch oak_pkg classification.launch.py
+ros2 launch oak_pkg yolo.launch.py
+```
+
+Run classification with YOLO11 and read with EasyOCR :
+
+```bash
+ros2 launch oak_pkg yolo_ocr.launch.py
 ```
 
 Open additional terminals with:

@@ -1,7 +1,30 @@
+# Parameters for the basic YOLO-only detector node.
 /yolo_detector:
   ros__parameters:
     model_path: "/oak_ws/src/oak_pkg/models/best_n11_640x640.tar.xz"
     camera_frame: "camera_frame"
     image_topic: "/yolo/image"
     detections_topic: "/yolo/detections"
+    final_class_topic: "/final_class"
     timer_period_ms: 33
+
+# Parameters for the YOLO text reader node.
+# This node uses the same YOLO detector, but also forwards "text" detections to OCR.
+# The final OCR/YOLO decision is published on /final_class as std_msgs/String.
+/yolo_text_reader:
+  ros__parameters:
+    model_path: "/oak_ws/src/oak_pkg/models/best_n11_640x640.tar.xz"
+    camera_frame: "camera_frame"
+    image_topic: "/yolo/image"
+    detections_topic: "/yolo/detections"
+    final_class_topic: "/final_class"
+    ocr_service_name: "ocr_classify"
+    text_class_name: "text"
+    timer_period_ms: 33
+    ocr_min_interval_ms: 700
+    final_class_republish_ms: 1000
+
+/ocr_service_node:
+  ros__parameters:
+    use_gpu: true
+    language: "en"

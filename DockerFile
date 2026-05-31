@@ -47,8 +47,9 @@ RUN apt-get update && apt-get install -y ros2-testing-apt-source \
 RUN pip install \
     setuptools \
     "numpy<2.0.0" \
-    ultralytics \
-    depthai
+    #ultralytics \
+    #depthai \
+    easyocr
 
 # 5. DepthAI SDK C++ Core Compilation
 #RUN git clone --recursive https://github.com/luxonis/depthai-core.git /opt/depthai-core && \

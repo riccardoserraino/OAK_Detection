@@ -25,10 +25,13 @@
 
   <!-- C++ specific -->
   <depend>depthai_ros_msgs</depend>
+  <depend>depthai_v3</depend>
   <depend>depthai_bridge_v3</depend>
 
   <!-- Python runtime -->
+  <exec_depend>python3-opencv</exec_depend>
   <exec_depend>python3-cv-bridge</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
