@@ -33,6 +33,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 # ---------------- C++ node ----------------
 add_executable(yolo_detector src/yolo_detector.cpp)
 add_executable(yolo_text_reader src/yolo_text_reader.cpp)
+add_executable(yolo_ocr_dual src/dual_cam_yolo_ocr.cpp)
 
 ament_target_dependencies(yolo_detector
   rclcpp
@@ -56,15 +57,27 @@ ament_target_dependencies(yolo_text_reader
   OpenCV
 )
 
+ament_target_dependencies(yolo_ocr_dual
+  rclcpp
+  sensor_msgs
+  std_msgs
+  vision_msgs
+  cv_bridge
+  depthai_bridge_v3
+  depthai_v3
+  OpenCV
+)
+
 # Link generated ROS interfaces (required in ROS2 Humble+)
 rosidl_get_typesupport_target(cpp_typesupport_target
   ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
 target_link_libraries(yolo_detector "${cpp_typesupport_target}")
 target_link_libraries(yolo_text_reader "${cpp_typesupport_target}")
+target_link_libraries(yolo_ocr_dual "${cpp_typesupport_target}")
 
 
-install(TARGETS yolo_detector yolo_text_reader
+install(TARGETS yolo_detector yolo_text_reader yolo_ocr_dual
   DESTINATION lib/${PROJECT_NAME}
 )
 

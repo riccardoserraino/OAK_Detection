@@ -19,7 +19,19 @@
     detections_topic: "/yolo/detections"
     final_class_topic: "/final_class"
     ocr_service_name: "ocr_classify"
-    text_class_name: "text"
+    text_class_name: "TEXT"
+    timer_period_ms: 33
+    ocr_min_interval_ms: 700
+    final_class_republish_ms: 1000
+
+/yolo_ocr_dual:
+  ros__parameters:
+    model_path: "/oak_ws/src/oak_pkg/models/best_n11_640x640.tar.xz"
+    cam0_mxid: "18443010017A3CF500"
+    cam1_mxid: "18443010118E46F500"
+    final_class_topic: "/final_class"
+    ocr_service_name: "ocr_classify"
+    text_class_name: "TEXT"
     timer_period_ms: 33
     ocr_min_interval_ms: 700
     final_class_republish_ms: 1000

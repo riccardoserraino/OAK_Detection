@@ -51,7 +51,7 @@ sudo usermod -aG docker $USER
 Make scripts executable:
 
 ```bash
-chmod +x build.sh start.sh attach.sh stop.sh oak_ws/entrypoint.sh
+chmod +x build.sh start.sh attach.sh stop.sh
 ```
 
 Then inside the container: 
