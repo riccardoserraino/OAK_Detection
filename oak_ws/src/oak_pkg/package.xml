@@ -27,6 +27,8 @@
   <depend>depthai_ros_msgs</depend>
   <depend>depthai_v3</depend>
   <depend>depthai_bridge_v3</depend>
+  <depend>image_transport</depend>
+  <depend>compressed_image_transport</depend>
 
   <!-- Python runtime -->
   <exec_depend>python3-opencv</exec_depend>

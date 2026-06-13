@@ -28,12 +28,15 @@ OAKD_INSECT_DETECTION/
             ├── models/
             ├── srv/
             │   └── OcrReadService.srv        # custom srv: Image crop -> raw_text + insect_class
-            ├── oak_pkg/                      # Python sub-package
+            ├── scripts/                      # Python sub-package
             │   ├── __init__.py               # marks directory as Python module
             │   └── ocr_service_node.py       # Python ROS2 service: EasyOCR + text classification
             ├── src/
-            │   ├── yolo_detector.cpp         # C++ ROS2 node: DepthAI pipeline + YOLO classification
-            │   └── yolo_detector.cpp         # C++ ROS2 node: DepthAI pipeline + YOLO classification + OCR client
+            │   ├── dual_cam_yolo.cpp               # C++ ROS2 node: Double camera + DepthAI pipeline + YOLO  
+            │   ├── yolo_detector_final.cpp         # C++ ROS2 node: Double camera + DepthAI pipeline + YOLO 
+            │   ├── yolo_detector.cpp               # C++ ROS2 node: DepthAI pipeline + YOLO 
+            │   ├── yolo_ocr_dual.cpp               # C++ ROS2 node: Double camera + DepthAI pipeline + YOLO + OCR client
+            │   └── yolo_text_reader.cpp            # C++ ROS2 node: DepthAI pipeline + YOLO + OCR client
             ├── CMakeLists.txt                
             └── package.xml                   
 ```
@@ -111,6 +114,12 @@ Run classification with YOLO11 and read with EasyOCR :
 
 ```bash
 ros2 launch oak_pkg yolo_ocr.launch.py
+```
+
+Run other nodes without rviz debug (e.g. double camera nodes):
+
+```bash
+ros2 run oak_pkg <node_name>
 ```
 
 Open additional terminals with:

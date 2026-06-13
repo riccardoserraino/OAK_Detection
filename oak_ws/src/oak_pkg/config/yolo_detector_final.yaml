@@ -1,0 +1,15 @@
+/yolo_detector_final:
+  ros__parameters:
+    model_path: "/oak_ws/src/oak_pkg/models/best_n11_640x640.tar.xz"
+    cam0_mxid: "18443010017A3CF500"
+    cam1_mxid: "18443010118E46F500"
+    bbox_area_threshold: 5000.0
+    timer_period_ms: 33
+
+    # LED matrix parameters
+    led_matrix_url: "http://192.168.0.101:5000"
+    led_matrix_enabled: true
+    led_display_time: 0.25
+    led_wait_time: 0.1
+    led_mode: "text"
+    detection_confidence_threshold: 0.65
