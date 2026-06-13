@@ -24,6 +24,9 @@ find_package(depthai_v3 REQUIRED CONFIG)
 find_package(depthai_bridge_v3 REQUIRED)
 find_package(OpenCV REQUIRED)
 
+find_package(image_transport REQUIRED)
+find_package(compressed_image_transport REQUIRED)
+
 # Custom ROS interfaces (msg + srv generation)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/OcrReadService.srv"
@@ -33,6 +36,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 # ---------------- C++ node ----------------
 add_executable(yolo_detector src/yolo_detector.cpp)
 add_executable(yolo_text_reader src/yolo_text_reader.cpp)
+add_executable(yolo_ocr_dual src/yolo_ocr_dual.cpp)
+add_executable(yolo_detector_final src/yolo_detector_final.cpp)
 
 ament_target_dependencies(yolo_detector
   rclcpp
@@ -56,22 +61,49 @@ ament_target_dependencies(yolo_text_reader
   OpenCV
 )
 
+ament_target_dependencies(yolo_ocr_dual
+  rclcpp
+  sensor_msgs
+  std_msgs
+  vision_msgs
+  cv_bridge
+  depthai_bridge_v3
+  depthai_v3
+  OpenCV
+  image_transport
+  compressed_image_transport
+)
+
+ament_target_dependencies(yolo_detector_final
+  rclcpp
+  sensor_msgs
+  vision_msgs
+  std_msgs
+  depthai_bridge_v3
+  depthai_v3
+)
+
+
+
+
 # Link generated ROS interfaces (required in ROS2 Humble+)
 rosidl_get_typesupport_target(cpp_typesupport_target
   ${PROJECT_NAME} "rosidl_typesupport_cpp")
 
 target_link_libraries(yolo_detector "${cpp_typesupport_target}")
 target_link_libraries(yolo_text_reader "${cpp_typesupport_target}")
+target_link_libraries(yolo_ocr_dual "${cpp_typesupport_target}")
+target_link_libraries(yolo_detector_final "${cpp_typesupport_target}")
 
 
-install(TARGETS yolo_detector yolo_text_reader
+install(TARGETS yolo_detector yolo_text_reader yolo_ocr_dual yolo_detector_final
   DESTINATION lib/${PROJECT_NAME}
 )
 
 # ---------------- Python node ----------------
 # Install Python executable so it can be run via ros2 run
 install(PROGRAMS
-  oak_pkg/ocr_service_node.py
+  scripts/ocr_service_node.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
