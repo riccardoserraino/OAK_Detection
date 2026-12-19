@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this code or build on this work, please cite it as below."
+type: software
+title: "Insect Detection ROS 2 Workspace - Luxonis OAK-D Pro"
+abstract: "On-device YOLOv11 insect detection on a Luxonis OAK-D Pro camera with a ROS 2 bridge, for the Field Robot Event 2026."
+authors:
+  - family-names: "Serraino"
+    given-names: "Riccardo"
+  - family-names: "Livi"
+    given-names: "Giuliano"
+date-released: 2026-06-13
+repository-code: "https://github.com/riccardoserraino/OAK_Detection"
+license: MIT
